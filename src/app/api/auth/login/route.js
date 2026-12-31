@@ -11,12 +11,12 @@ export async function POST(req) {
     const { password, agent } = await req.json()
     const resultIp = await checkIp(req);
     if (!resultIp.isAllowed) {
-      console.log('ATTEMPT NOT ALLOWED PASSWORD='+password)
+      console.error('ATTEMPT NOT ALLOWED PASSWORD='+password)
       return NextResponse.json({error: 'Unauthorized', countDown: resultIp.countDown }, {status: 401}) 
     }
     const match = password === process.env.AUTH_PASSWORD
     if (!match) {
-      console.log('ATTEMPT PASSWORD='+password)
+      console.error('ATTEMPT PASSWORD='+password)
       sendLoginFailNotification(req, agent)
       recordAttempt(req)
       return NextResponse.json({error: 'Unauthorized'}, {status: 401}) 
