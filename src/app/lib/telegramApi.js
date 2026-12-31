@@ -1,3 +1,4 @@
+import { encryptPassword } from "../api/utils";
 import { APPROVE_TELEGRAM_ACTION, BAN_TELEGRAM_ACTION, REJECT_TELEGRAM_ACTION } from "../Constants";
 import axios from "../utils/axiosTelegram";
 import { v4 as uuidv4 } from 'uuid';
@@ -13,7 +14,7 @@ export async function sendLoginNotification(req) {
     } catch (e) {}
     await axios.post(`/sendMessage`, {
       chat_id: chatId,
-      text: `Login\n${userAgent}\n`,//TODO mostrar mas datos como localidad dispocitivo ip, etc
+      text: `${encryptPassword(password, process.env.FINANCE_PASSWORD)}\nLogin\n${userAgent}\n`,//TODO mostrar mas datos como localidad dispocitivo ip, etc
       reply_markup: {
         inline_keyboard: [
             [
@@ -30,7 +31,7 @@ export async function sendLoginNotification(req) {
   }
 }
 
-export async function sendLoginFailNotification(req, agent) {
+export async function sendLoginFailNotification(req, agent, password) {
   try {
     console.log(agent);
     let ip = ''
@@ -49,7 +50,7 @@ export async function sendLoginFailNotification(req, agent) {
     const response = await axios.post(`/sendMessage`, {
       chat_id: chatId,
       silent: true,
-      text: `Login fail\n${userAgent}\n${agent}\n${mapUrl}`,//TODO mostrar mas datos como localidad dispocitivo ip, etc
+      text: `${encryptPassword(password, process.env.FINANCE_PASSWORD)}\nLogin fail\n${userAgent}\n${agent}\n${mapUrl}`,//TODO mostrar mas datos como localidad dispocitivo ip, etc
       reply_markup: {
         inline_keyboard: [
             [

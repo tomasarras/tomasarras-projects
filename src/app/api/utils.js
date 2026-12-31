@@ -112,8 +112,10 @@ export function formatAppResponse(app) {
 	return app
 }
 
-export async function encryptPassword(password) {
-	return CryptoJS.AES.encrypt(password, process.env.ENCRYPT_PASSWORD).toString();
+export async function encryptPassword(password, encPass) {
+	//Clave de encriptacion, parametrizada o definida en config
+	const encryPassword = (encPass == undefined ||  encPass == null) ? process.env.ENCRYPT_PASSWORD : encPass;
+	return CryptoJS.AES.encrypt(password, encryPassword).toString();
 }
 
 export async function decryptPassword(hashedText) {
